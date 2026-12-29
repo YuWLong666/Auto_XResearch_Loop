@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "project_id": "demo_research",
+  "separator": "_",
+  "timestamp": "yyMMddHHmm",
+  "timezone": "Asia/Shanghai",
+  "timestamp_optional": true,
+  "abbreviations": {
+    "exp": "research campaign",
+    "r": "one immutable execution specification",
+    "att": "retry attempt",
+    "c": "source code version",
+    "cfg": "expanded configuration version",
+    "prot": "evaluation protocol",
+    "ds": "dataset/split version",
+    "hyp": "hypothesis",
+    "iss": "issue",
+    "clm": "claim",
+    "pln": "plan",
+    "art": "artifact",
+    "dia": "diagnostic analysis",
+    "pat": "failure pattern",
+    "feat": "feature",
+    "con": "concept",
+    "pred": "prediction",
+    "prev": "preview"
+  },
+  "filename_examples": [
+    "exp003/r023/att002/",
+    "cfg007.json",
+    "r023_cfg007_2611301730"
+  ],
+  "legacy_aliases": {},
+  "note": "Mapping template; preserve existing names, never infer full configuration from a filename."
+}

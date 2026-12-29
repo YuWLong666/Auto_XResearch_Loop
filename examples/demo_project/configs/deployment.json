@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "project_id": "demo_research",
+  "status": "not_connected",
+  "task": {
+    "kind": null,
+    "evaluation_unit": null,
+    "positive_label": null,
+    "split_ref": null,
+    "threshold_policy_ref": null,
+    "metric_adapter_ref": null
+  },
+  "environment": {
+    "runtime": null,
+    "device": null,
+    "scheduler": null,
+    "data_access_ref": null
+  },
+  "adapters": {
+    "prepare": {
+      "status": "not_configured",
+      "entrypoint_ref": null,
+      "validation_ref": null,
+      "reason": null
+    },
+    "submit": {
+      "status": "not_configured",
+      "entrypoint_ref": null,
+      "validation_ref": null,
+      "reason": null
+    },
+    "status": {
+      "status": "not_configured",
+      "entrypoint_ref": null,
+      "validation_ref": null,
+      "reason": null
+    },
+    "collect": {
+      "status": "not_configured",
+      "entrypoint_ref": null,
+      "validation_ref": null,
+      "reason": null
+    },
+    "reconcile": {
+      "status": "not_configured",
+      "entrypoint_ref": null,
+      "validation_ref": null,
+      "reason": null
+    },
+    "stop_dispatch": {
+      "status": "not_configured",
+      "entrypoint_ref": null,
+      "validation_ref": null,
+      "reason": null
+    },
+    "error_analysis": {
+      "status": "not_configured",
+      "entrypoint_ref": null,
+      "validation_ref": null,
+      "reason": null
+    },
+    "feature_activation": {
+      "status": "not_configured",
+      "entrypoint_ref": null,
+      "validation_ref": null,
+      "reason": null
+    },
+    "concept_activation": {
+      "status": "not_configured",
+      "entrypoint_ref": null,
+      "validation_ref": null,
+      "reason": null
+    },
+    "attribution": {
+      "status": "not_configured",
+      "entrypoint_ref": null,
+      "validation_ref": null,
+      "reason": null
+    },
+    "intervention": {
+      "status": "not_configured",
+      "entrypoint_ref": null,
+      "validation_ref": null,
+      "reason": null
+    },
+    "summary_import": {
+      "status": "not_configured",
+      "entrypoint_ref": null,
+      "validation_ref": null,
+      "reason": null
+    },
+    "feedback_register": {
+      "status": "not_configured",
+      "entrypoint_ref": null,
+      "validation_ref": null,
+      "reason": null
+    }
+  },
+  "diagnostics": {
+    "screening": "per_completed_evaluation",
+    "deep_analysis": "event_driven",
+    "max_samples": null,
+    "gpu_hours": null,
+    "storage_ref": null,
+    "trigger_policy_ref": null
+  },
+  "interaction": {
+    "mode": "offline_files",
+    "channel_ref": null,
+    "refresh_ref": null
+  },
+  "roles": {
+    "preset": "light",
+    "independent_review_required_for": [
+      "major_direction",
+      "final_claim"
+    ]
+  },
+  "extensions": {}
+}

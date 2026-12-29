@@ -1,0 +1,25 @@
+{
+  "project": "demo_research",
+  "study": "regional_signal",
+  "protocol": "dev001",
+  "model": "frozen_demo",
+  "target": "fixed score",
+  "unit": "site",
+  "scope": "simulation",
+  "source_only": true,
+  "seed": 111,
+  "goals": [
+    "localization",
+    "performance"
+  ],
+  "capabilities": [
+    "predictions",
+    "paired",
+    "masks"
+  ],
+  "methods": [
+    "paired_effect",
+    "rollout"
+  ],
+  "cost_limit": 10
+}

@@ -1,0 +1,52 @@
+{
+  "identity": {
+    "project": "demo_research",
+    "study": "regional_signal",
+    "protocol": "dev001",
+    "model": "frozen_demo",
+    "target": "fixed score",
+    "scope": "simulation",
+    "unit": "site",
+    "seed": 111
+  },
+  "kind": "simulation",
+  "results": [
+    {
+      "method": "paired_effect",
+      "status": "measured",
+      "ref": "artifact:demo_regional_signal",
+      "run": "r002",
+      "control": "matched alternative",
+      "control_kind": "matched",
+      "scale": "fraction",
+      "metric": "AP",
+      "direction": "higher",
+      "comparable": true,
+      "harm": false,
+      "n": 4,
+      "eligible": 4,
+      "pairs": [
+        {
+          "unit": "A",
+          "control": 0.7,
+          "candidate": 0.69
+        },
+        {
+          "unit": "B",
+          "control": 0.7,
+          "candidate": 0.7
+        },
+        {
+          "unit": "C",
+          "control": 0.7,
+          "candidate": 0.74
+        },
+        {
+          "unit": "D",
+          "control": 0.7,
+          "candidate": 0.71
+        }
+      ]
+    }
+  ]
+}

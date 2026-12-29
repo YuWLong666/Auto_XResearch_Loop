@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Auto XResearch Loop · Interpretability</title>
+<style>
+*{box-sizing:border-box}body{background:#f0f4f5;margin:0;color:#183447;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1110px;margin:auto;padding:24px 30px}header,nav,.tag,.brand{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-size:17px;font-weight:700}.brand small,.label{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.09em;color:#256960}
+button,select{font:inherit;color:inherit;border-radius:7px;border:1px solid #c6d4d8;padding:6px 12px;background:white;cursor:pointer;font-size:14px}
+h1{font-size:clamp(26px,3.8vw,39px);letter-spacing:-.038em;line-height:1.16;margin:11px 0 8px}
+p{margin:0;color:#516978}article{padding:24px 30px 20px;border:1px solid #d9e3e6;border-radius:16px;background:white;box-shadow:0 4px 17px #1d394208;margin-top:22px}
+.label{font-size:12px}nav{margin-top:27px}.tag{color:#724412;font-size:13px;font-weight:600;border-radius:6px;padding:4px 10px;background:#faeace}
+footer{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;padding:13px 1px;color:#516978}
+@media(max-width:660px){main{padding:17px 12px}article{padding:14px}nav{margin-top:18px}h1{margin-top:13px}.brand{font-size:15px}.label{display:none}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="33" height="33" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#133f45"/><path d="M7 12h4c6 0 7 12 14 12h4M7 24h4c6 0 7-12 14-12h4" stroke="#87e4c5" stroke-width="2.4"/><circle cx="10" cy="12" r="3.1" fill="white"/><circle cx="26" cy="12" r="3.1" fill="#ffbc89"/></svg> Auto XResearch Loop <small>v5.5</small></div>
+<button id="language" type="button">中文</button></header>
+<nav><span class="label" id="label"></span><span class="tag" id="sample"></span></nav>
+<h1 id="title"></h1><p id="subtitle"></p>
+<article>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px"><label for="exercise" id="choose"></label><select id="exercise"></select></div>
+<div id="plot"></div></article><footer id="source"></footer></main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+__PANEL__
+const byId=k=>document.getElementById(k);
+const records=JSON.parse(byId('data').textContent);
+let language=location.hash==='#zh'?'zh':'en', which=0;
+function show(){
+ const zh=language==='zh', t=(en,cn)=>zh?cn:en;
+ document.documentElement.lang=zh?'zh-CN':'en';
+ byId('language').textContent=t('中文','English');
+ byId('label').textContent=t('INTERPRETABILITY   /   EVIDENCE REVIEW','可解释性分析   /   证据复核');
+ byId('sample').textContent=t('Synthetic data · Offline','合成数据 · 离线演示');
+ byId('choose').textContent=t('Exercise','选择示例');
+ byId('exercise').replaceChildren(new Option(t('01   Paired predictions','01   配对预测'),'0'),new Option(t('02   Activation probes','02   激活探针'),'1'));
+ byId('exercise').value=String(which);
+ byId('title').textContent=which?t('Which signals change in false positives?','哪些激活信号随误报发生变化？'):t('Accuracy rose. Which group lost ground?','总体准确率上升，哪个组反而退步了？');
+ byId('subtitle').textContent=which?t('Compare false positives with true negatives within each unit. Eight of nine units have both outcomes.','在独立单位内比较误报与真阴性。9 个单位中有 8 个同时观测到两类结果。'):t('Four errors fixed, two new. Select critical in both tabs to see accuracy fall as mean explanation fidelity rises by 0.15.','修复 4 个错误，新增 2 个。分别在两个标签页点击 critical 组。该组准确率下降，平均解释忠实度却提高了 0.15。');
+ const record=records[which];
+ renderXaiPanel(byId('plot'),record.analysis,record.triage,language);
+ byId('source').textContent=which?t('activations.csv  ·  Independent exercise  ·  Two-sided sign flips, Holm correction across three columns.','activations.csv  ·  独立示例  ·  双侧符号翻转，三列采用 Holm 校正。'):t('pairs.csv  ·  12 images, 6 subjects  ·  1,000 paired bootstrap draws  ·  1 missing fidelity pair  ·  pp = percentage points','pairs.csv  ·  12 张图像，6 名受试者  ·  配对重采样 1,000 次  ·  忠实度缺 1 对');
+}
+byId('language').onclick=()=>{language=language==='en'?'zh':'en';show()};
+byId('exercise').onchange=e=>{which=Number(e.target.value);show()};
+show();
+</script></body></html>

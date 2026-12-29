@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "skill_version": "4.0",
+  "project_id": "demo_research",
+  "is_example": true,
+  "source_time": "2026-11-29T10:47:26+08:00",
+  "generated_at": "2026-11-29T10:47:26+08:00",
+  "scope": "虚构协议 demo_dev；主种子7；固定20轮；所有数值仅用于界面演示",
+  "metric_definitions": [
+    {
+      "key": "score",
+      "label": "演示主评分",
+      "unit": "fraction",
+      "direction": "maximize",
+      "comparison_keys": [
+        "train_data",
+        "eval_data",
+        "split",
+        "metric_recipe",
+        "checkpoint_rule",
+        "fidelity"
+      ]
+    },
+    {
+      "key": "latency",
+      "label": "推理时延",
+      "unit": "seconds",
+      "direction": "minimize",
+      "comparison_keys": [
+        "train_data",
+        "eval_data",
+        "split",
+        "metric_recipe",
+        "checkpoint_rule",
+        "fidelity",
+        "hardware",
+        "precision",
+        "batch",
+        "timing_scope"
+      ]
+    }
+  ],
+  "methods": [
+    "冻结共享底座，比较新增分支与容量匹配对照；本例没有真实训练。"
+  ],
+  "experiment_summary": [
+    "3项完整模拟记录，1项未完成记录；演示问题与方案关联。"
+  ],
+  "result_summary": [
+    "方法改善主评分但速度变慢；负对照更高，机制尚未获支持。"
+  ],
+  "conclusions": [
+    {
+      "id": "clm001",
+      "status": "supported",
+      "text": "模拟方法主评分提升1个百分点，但时延增加；不能称全面优于基线。",
+      "scope": "仅演示完整终点对照",
+      "evidence_refs": [
+        "results/summaries/demo_source.json"
+      ],
+      "issue_ids": [
+        "iss001"
+      ]
+    },
+    {
+      "id": "clm002",
+      "status": "negative",
+      "text": "随机对照得分更高，当前模拟证据未支持收益来自语义机制。",
+      "scope": "仅此示例配置",
+      "evidence_refs": [
+        "results/summaries/demo_source.json"
+      ],
+      "issue_ids": [
+        "iss001"
+      ]
+    },
+    {
+      "id": "clm003",
+      "status": "uncertain",
+      "text": "加宽候选尚未完成；跨域和跨种子效果未知。",
+      "scope": "尚未确认",
+      "evidence_refs": [],
+      "issue_ids": [
+        "iss002"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "id": "r001",
+      "method": "原生模型",
+      "role": "baseline",
+      "status": "finished",
+      "endpoint_verified": true,
+      "protocol_id": "demo_dev",
+      "seed": 7,
+      "endpoint": "last_ep20",
+      "metrics": {
+        "score": 0.8,
+        "latency": 0.02
+      },
+      "config": {
+        "width": 0,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "baseline_id": null,
+      "evidence_refs": [
+        "results/summaries/demo_source.json"
+      ],
+      "comparison_scope": {
+        "train_data": "fictional_train",
+        "eval_data": "fictional_dev",
+        "split": "development",
+        "metric_recipe": "demo_v1",
+        "checkpoint_rule": "last",
+        "fidelity": "ep20",
+        "hardware": "fictional_device",
+        "precision": "fp32",
+        "batch": 8,
+        "timing_scope": "fictional_inference"
+      }
+    },
+    {
+      "id": "r002",
+      "method": "语义分支",
+      "role": "method",
+      "status": "finished",
+      "endpoint_verified": true,
+      "protocol_id": "demo_dev",
+      "seed": 7,
+      "endpoint": "last_ep20",
+      "metrics": {
+        "score": 0.81,
+        "latency": 0.026
+      },
+      "config": {
+        "width": 16,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "baseline_id": "r001",
+      "evidence_refs": [
+        "results/summaries/demo_source.json"
+      ],
+      "comparison_scope": {
+        "train_data": "fictional_train",
+        "eval_data": "fictional_dev",
+        "split": "development",
+        "metric_recipe": "demo_v1",
+        "checkpoint_rule": "last",
+        "fidelity": "ep20",
+        "hardware": "fictional_device",
+        "precision": "fp32",
+        "batch": 8,
+        "timing_scope": "fictional_inference"
+      }
+    },
+    {
+      "id": "r003",
+      "method": "随机对照",
+      "role": "control",
+      "status": "finished",
+      "endpoint_verified": true,
+      "protocol_id": "demo_dev",
+      "seed": 7,
+      "endpoint": "last_ep20",
+      "metrics": {
+        "score": 0.82,
+        "latency": 0.025
+      },
+      "config": {
+        "width": 16,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "baseline_id": "r001",
+      "evidence_refs": [
+        "results/summaries/demo_source.json"
+      ],
+      "comparison_scope": {
+        "train_data": "fictional_train",
+        "eval_data": "fictional_dev",
+        "split": "development",
+        "metric_recipe": "demo_v1",
+        "checkpoint_rule": "last",
+        "fidelity": "ep20",
+        "hardware": "fictional_device",
+        "precision": "fp32",
+        "batch": 8,
+        "timing_scope": "fictional_inference"
+      }
+    },
+    {
+      "id": "r004",
+      "method": "加宽候选",
+      "role": "method",
+      "status": "running",
+      "endpoint_verified": false,
+      "protocol_id": "demo_dev",
+      "seed": 7,
+      "endpoint": "last_ep20",
+      "metrics": {
+        "score": null,
+        "latency": null
+      },
+      "config": {
+        "width": 32,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "baseline_id": "r001",
+      "evidence_refs": [],
+      "comparison_scope": {
+        "train_data": "fictional_train",
+        "eval_data": "fictional_dev",
+        "split": "development",
+        "metric_recipe": "demo_v1",
+        "checkpoint_rule": "last",
+        "fidelity": "ep20",
+        "hardware": "fictional_device",
+        "precision": "fp32",
+        "batch": 8,
+        "timing_scope": "fictional_inference"
+      }
+    }
+  ],
+  "source_refs": [
+    "results/summaries/demo_source.json"
+  ],
+  "hypotheses": [
+    {
+      "id": "hyp001",
+      "statement": "虚构：响应尺度可能解释模拟误报",
+      "scope": "仅模拟开发集",
+      "status": "proposed",
+      "alternative_explanations": [
+        "背景特征依赖"
+      ],
+      "evidence_refs": []
+    }
+  ]
+}

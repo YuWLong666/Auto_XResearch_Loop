@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "project_id": "demo_research",
+  "revision": 1,
+  "local_root": ".",
+  "connection": {
+    "transport": null,
+    "host": null,
+    "remote_root": null,
+    "python": null
+  },
+  "goal": {
+    "text": null,
+    "acceptance_ref": null
+  },
+  "resources": {
+    "gpu_hours": null,
+    "max_runs": null,
+    "deadline": null,
+    "confirmation_gpu_hours": null,
+    "model_calls": null
+  },
+  "authorization_ref": null,
+  "scope_ref": null,
+  "protocol_ref": null,
+  "execution": {
+    "mode": "host_agent",
+    "adapter_argv": [],
+    "controller_state_ref": null,
+    "validation_ref": null
+  },
+  "source_refs": [
+    "configs/research_system.json"
+  ],
+  "extensions": {}
+}

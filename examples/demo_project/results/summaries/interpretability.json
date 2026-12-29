@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "mode": "on_demand",
+  "status": "partial",
+  "source_time": "2026-11-29T10:47:26+08:00",
+  "analyses": [
+    {
+      "id": "dia001",
+      "run_id": "r002",
+      "status": "partial",
+      "level": "image",
+      "split_role": "demo_development",
+      "class_name": "demo",
+      "positive_label": "模拟异常",
+      "threshold": {
+        "value": 0.5,
+        "selected_on": "demo_development",
+        "rule": "示例预先固定阈值；不是测试集调优"
+      },
+      "selection_rule": "虚构TP/FP/FN配额案例，未生成真实图像或CAM",
+      "population": "虚构100张图像统计夹具，与3个展示案例分开",
+      "counts": {
+        "tp": 40,
+        "fp": 10,
+        "fn": 20,
+        "tn": 30
+      },
+      "cam": {
+        "method": "Grad-CAM",
+        "target": "拟解释的异常分数",
+        "layer": "待项目适配器确认",
+        "status": "requested",
+        "reason": "当前只有界面/统计示例，尚未执行模型归因"
+      },
+      "issue_ids": [
+        "iss001"
+      ],
+      "evidence_refs": [
+        "results/summaries/demo_source.json"
+      ],
+      "samples": [
+        {
+          "id": "demo_fp",
+          "class_name": "demo",
+          "outcome": "FP",
+          "score": 0.8,
+          "label": 0,
+          "assets": {
+            "original": null,
+            "ground_truth": null,
+            "prediction": null,
+            "cam": null,
+            "baseline_cam": null
+          },
+          "notes": "虚构案例元数据；没有真实热图，不能解释科研结论。"
+        },
+        {
+          "id": "demo_fn",
+          "class_name": "demo",
+          "outcome": "FN",
+          "score": 0.2,
+          "label": 1,
+          "assets": {
+            "original": null,
+            "ground_truth": null,
+            "prediction": null,
+            "cam": null,
+            "baseline_cam": null
+          },
+          "notes": "虚构案例元数据；没有真实热图，不能解释科研结论。"
+        },
+        {
+          "id": "demo_tp",
+          "class_name": "demo",
+          "outcome": "TP",
+          "score": 0.9,
+          "label": 1,
+          "assets": {
+            "original": null,
+            "ground_truth": null,
+            "prediction": null,
+            "cam": null,
+            "baseline_cam": null
+          },
+          "notes": "虚构案例元数据；没有真实热图，不能解释科研结论。"
+        }
+      ],
+      "probes": [
+        {
+          "id": "probe001",
+          "kind": "concept_activation",
+          "status": "completed",
+          "method": "模拟条件分布比较",
+          "target": "模拟概念分支分数",
+          "source_refs": [
+            "results/summaries/demo_source.json"
+          ],
+          "summary": "虚构：失败组与成功组响应有重叠，尚不能支持概念语义有效。"
+        },
+        {
+          "id": "probe002",
+          "kind": "rule",
+          "status": "completed",
+          "method": "按预设背景规则切片并配对检查错误变化",
+          "target": "固定阈值的分类结果",
+          "source_refs": [
+            "results/summaries/demo_paired_source.json"
+          ],
+          "summary": "虚构示例中，总体修复8张，新增错误3张。3张新增错误都位于背景阴性组。下一步可固定样本，对照背景干预与分支尺度变化，再核验受损组。"
+        }
+      ],
+      "failure_patterns": [
+        {
+          "id": "pat001",
+          "label": "模拟背景误报组",
+          "rule": "模拟标签 background=true，固定阈值0.5",
+          "numerator": 6,
+          "denominator": 20,
+          "unit": "image",
+          "split_role": "demo_development",
+          "source_refs": [
+            "results/summaries/demo_source.json"
+          ],
+          "alternative_causes": [
+            "背景相关",
+            "响应尺度偏移"
+          ],
+          "next_probe": "匹配尺度与背景干预",
+          "hypothesis_ids": [
+            "hyp001"
+          ]
+        }
+      ],
+      "paired_evidence": [
+        {
+          "direction": "higher",
+          "baseline_run_id": "r001",
+          "split_role": "demo_development",
+          "unit": "图像",
+          "independent_unit": "图像（模拟设定）",
+          "source_refs": [
+            "results/summaries/demo_paired_source.json"
+          ],
+          "id": "pair001",
+          "outcome": "interpretability",
+          "metric": "前二个概念中命中预设属性（0或1）",
+          "population": "人工构造的20张属性诊断图像",
+          "sampling": "按属性分层指定的诊断面板，2张缺属性标记，仅描述可配对面板",
+          "pairing_rule": "固定概念表和预设属性，同图比较命中状态",
+          "eligible": 20,
+          "improved": 8,
+          "tied": 8,
+          "worsened": 2
+        },
+        {
+          "direction": "higher",
+          "baseline_run_id": "r001",
+          "split_role": "demo_development",
+          "unit": "图像",
+          "independent_unit": "图像（模拟设定）",
+          "source_refs": [
+            "results/summaries/demo_paired_source.json"
+          ],
+          "id": "pair002",
+          "outcome": "performance",
+          "metric": "逐图分类正确率",
+          "population": "模拟开发集的全部100张图像",
+          "sampling": "全部评价图像",
+          "pairing_rule": "同图同标签，阈值固定0.5，按错转对、状态相同、对转错计数",
+          "eligible": 100,
+          "improved": 8,
+          "tied": 89,
+          "worsened": 3,
+          "effect": {
+            "estimate": 5,
+            "estimand": "候选正确率减基线正确率",
+            "unit": "个百分点"
+          },
+          "correctness_transition": {
+            "baseline_wrong": 35
+          }
+        },
+        {
+          "direction": "higher",
+          "baseline_run_id": "r001",
+          "split_role": "demo_development",
+          "unit": "图像",
+          "independent_unit": "图像（模拟设定）",
+          "source_refs": [
+            "results/summaries/demo_paired_source.json"
+          ],
+          "id": "pair003",
+          "outcome": "performance",
+          "metric": "逐图分类正确率",
+          "population": "上述100张图像中的20张背景阴性图像",
+          "sampling": "同一总体中的预设切片，计数已经包含在总体中",
+          "pairing_rule": "同图同标签，使用与总体相同的固定阈值",
+          "eligible": 20,
+          "improved": 0,
+          "tied": 17,
+          "worsened": 3,
+          "effect": {
+            "estimate": -15,
+            "estimand": "候选正确率减基线正确率",
+            "unit": "个百分点"
+          },
+          "correctness_transition": {
+            "baseline_wrong": 3
+          }
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "included_run_ids": [
+      "r001",
+      "r002",
+      "r003"
+    ],
+    "excluded_runs": [
+      {
+        "run_id": "r004",
+        "reason": "模拟在途记录，尚无完整评价"
+      }
+    ]
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "project_id": "demo_research",
+  "papers": [
+    {
+      "id": "paper001",
+      "title": "虚构相关工作：概念分支的尺度与语义（仅演示）",
+      "source_url": "https://example.invalid/fictional_paper",
+      "doi": null,
+      "arxiv_id": null,
+      "version": "demo_v1",
+      "publication_status": "preprint",
+      "venue": null,
+      "publication_ref": null,
+      "read_level": "sections",
+      "read_refs": [
+        "模拟方法段，非真实论文核读"
+      ],
+      "first_published": "2026-11-01",
+      "updated_at": "2026-11-02",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "requests": [
+    {
+      "id": "lit001",
+      "question": "语义分支输给随机时，哪些已有知识能帮助区分尺度和语义？",
+      "trigger": "虚构实验反常事件",
+      "source_time": "2026-11-29T10:47:26+08:00",
+      "issue_ids": [
+        "iss001"
+      ],
+      "plan_ids": [
+        "pln001"
+      ],
+      "run_ids": [
+        "r002",
+        "r003"
+      ],
+      "router": {
+        "action": "search",
+        "actor": "模拟search_router",
+        "receipt_ref": "results/summaries/demo_source.json",
+        "reason": "演示如何把失败现象转成检索问题，不是真实Agent决策",
+        "revisit_when": "出现新的反证或计划改变",
+        "cutoff_date": "2026-11-29",
+        "start_date": "2025-01-01",
+        "questions": [
+          "尺度混淆有哪些解释和对照？"
+        ],
+        "query_plan": [
+          {
+            "source": "模拟来源，无联网调用",
+            "query": "concept branch random control scale matching",
+            "intent": "寻找能区分尺度与语义的证据"
+          }
+        ],
+        "venue_policy": "模拟近期会刊/预印本与经典工作",
+        "stop_rule": "模拟最小证据包完成",
+        "budget_ref": "模拟预算，不授权搜索或实验",
+        "cache_paper_ids": [],
+        "cache_request_ids": []
+      },
+      "search": {
+        "status": "completed",
+        "query_log": [
+          {
+            "source": "模拟来源",
+            "query": "concept branch random control scale matching",
+            "searched_at": "2026-11-29",
+            "receipt_ref": "results/summaries/demo_source.json",
+            "returned_count": 1,
+            "paper_ids": [
+              "paper001"
+            ]
+          }
+        ],
+        "limitations": [
+          "全部条目为界面测试夹具；没有真实检索或独立Agent"
+        ],
+        "stop_reason": "模拟流程结束"
+      },
+      "paper_ids": [
+        "paper001"
+      ],
+      "synthesis": {
+        "status": "completed",
+        "actor": "模拟evidence_synthesizer",
+        "receipt_ref": "results/summaries/demo_source.json",
+        "summary": "虚构示例展示：可继承概念分支基础，但核心主张应区分语义贡献与尺度/容量效应；重叠不自动否决方向。",
+        "relations": [
+          {
+            "paper_id": "paper001",
+            "relation": "overlap",
+            "our_claim": "收益是否来自概念语义",
+            "shared": "均采用概念分支",
+            "difference": "本项目拟检验同尺度/同容量下的语义贡献",
+            "applicability": "只有适用数据和训练条件匹配才可迁移",
+            "test_needed": "同尺度随机对照与语义置换",
+            "source_ref": "模拟方法段；详见demo_source",
+            "support": "grounded"
+          }
+        ],
+        "recommendations": [
+          {
+            "id": "rec001",
+            "action": "differentiate",
+            "rationale": "将泛化的模块新颖性改为待验证的语义机制问题",
+            "experiment": "先做尺度匹配，再比较真实语义与打乱语义",
+            "scope_impact": "演示为原矩阵内的小范围对照，实际须核授权",
+            "paper_ids": [
+              "paper001"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "uses": [
+    {
+      "id": "use001",
+      "request_id": "lit001",
+      "actor": "模拟director",
+      "receipt_ref": "results/summaries/demo_source.json",
+      "decision_ref": "Summary_Plan/DECISIONS.md",
+      "choice": "adapt",
+      "reason": "模拟：继承已有基础，优先检验可区分的机制贡献",
+      "scope_review": "虚构例子，不代表真实矩阵已变更",
+      "recommendation_ids": [
+        "rec001"
+      ],
+      "plan_ids": [
+        "pln001"
+      ],
+      "run_ids": []
+    }
+  ]
+}

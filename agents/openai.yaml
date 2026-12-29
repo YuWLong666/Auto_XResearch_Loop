@@ -1,0 +1,6 @@
+interface:
+  display_name: "Auto XResearch Loop 5.5"
+  short_description: "增强可解释性分析的自动化科研流程，按失败模式查新、核对反例、分批调整后续实验"
+  default_prompt: "使用 $auto-research-loop，先理解当前项目并交互补齐服务器、目录、目标和资源，完成接入验收后按项目授权和预算持续实验，优先联查解释和文献证据，按可用输入选择解释方法并实测，主动形成调研问题、核读原文和负面结果、核对负对照与关键组损害、默认按阶段分批评审、结合历史结果和文献调整未提交候选、提出可否证的后续实验、独立检测与下一步，直至确认或收尾。"
+policy:
+  allow_implicit_invocation: true

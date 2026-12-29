@@ -1,0 +1,22 @@
+[
+  {
+    "id": "pln001",
+    "issue_ids": [
+      "iss001"
+    ],
+    "action": "先检查尺度，再设计同预算概念干预；不直接扩大搜索。",
+    "hypothesis": "分支响应尺度影响收益",
+    "prediction": "尺度匹配后若差距缩小则支持尺度解释",
+    "control": "相同父权重、容量、训练预算的随机对照",
+    "falsification": "尺度匹配后差距不缩小",
+    "acceptance": "完成诊断并更新iss001，不仅报告最高分",
+    "cost": "待实际项目预算确认",
+    "dependencies": [],
+    "status": "proposed",
+    "decision_ref": null,
+    "literature_refs": [
+      "lit001"
+    ],
+    "knowledge_rationale": "模拟：承认共享概念分支，改以同尺度下语义机制的区分证据为下一步重点。"
+  }
+]

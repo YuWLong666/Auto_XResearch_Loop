@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "scheduling": "event_driven",
+  "background_service": false,
+  "config_status": "not_connected",
+  "max_search_calls": null,
+  "max_full_reads": null,
+  "max_model_calls": null,
+  "venue_allowlist": [],
+  "recent_window_months": null,
+  "budget_ref": null,
+  "roles": [
+    {
+      "id": "search_router",
+      "layer": "cross_layer",
+      "purpose": "决定是否检索、问题、范围、方法、预算和停止条件",
+      "model": null,
+      "effort": null
+    },
+    {
+      "id": "knowledge_director",
+      "layer": "L1",
+      "purpose": "综合已有实验与文献，凝练贡献并向director提交取舍",
+      "model": null,
+      "effort": null
+    },
+    {
+      "id": "xai_director",
+      "layer": "L1",
+      "enabled": true,
+      "purpose": "按实验结果检索和适配解释方法，设计区分实验，复盘并修订项目内诊断策略",
+      "model": null,
+      "effort": null
+    },
+    {
+      "id": "literature_searcher",
+      "layer": "L2",
+      "purpose": "多源检索、版本去重、元数据和公开代码核验",
+      "model": null,
+      "effort": null
+    },
+    {
+      "id": "evidence_synthesizer",
+      "layer": "L2",
+      "purpose": "按需精读、分析适用条件与重叠差异、提出区分实验",
+      "model": null,
+      "effort": null
+    }
+  ]
+}

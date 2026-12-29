@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "project_id": "demo_research",
+  "revision": 1,
+  "is_example": true,
+  "artifacts": [
+    {
+      "id": "art001",
+      "run_id": "r002",
+      "kind": "checkpoint",
+      "root": "execution",
+      "path": "runs/exp001/r002/att001/ckpt/last.pt",
+      "version": "ckpt001",
+      "size_bytes": 53687091200,
+      "availability": "available",
+      "access_status": "unknown",
+      "derived_from": []
+    },
+    {
+      "id": "art002",
+      "run_id": "r002",
+      "kind": "activations",
+      "root": "execution",
+      "path": "runs/exp001/r002/att001/act/part001.npy",
+      "version": "act001",
+      "size_bytes": 214748364800,
+      "availability": "available",
+      "access_status": "unknown",
+      "derived_from": [
+        "art001"
+      ]
+    },
+    {
+      "id": "art003",
+      "run_id": null,
+      "kind": "manifest",
+      "root": "local_project",
+      "path": "results/summaries/demo_source.json",
+      "version": "rev001",
+      "size_bytes": 110,
+      "availability": "available",
+      "access_status": "accessible",
+      "derived_from": []
+    },
+    {
+      "id": "art004",
+      "run_id": "r002",
+      "kind": "preview",
+      "root": "execution",
+      "path": "runs/exp001/r002/att001/diag/preview.png",
+      "version": "prev001",
+      "size_bytes": null,
+      "availability": "unknown",
+      "access_status": "inaccessible",
+      "derived_from": [
+        "art002"
+      ]
+    }
+  ]
+}

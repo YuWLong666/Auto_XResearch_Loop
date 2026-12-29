@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "project_id": "demo_research",
+  "snapshot_id": "rev001",
+  "report_revision": 3,
+  "files": {
+    "summary.json": {
+      "source": "Summary_Plan/summary.json",
+      "size_bytes": 6137,
+      "sha256": "a830f1780705316049f619566b272fce2d7dde9c9d5b7042456c71196e2a1f6d"
+    },
+    "issues.json": {
+      "source": "Summary_Plan/Problems/issues.json",
+      "size_bytes": 1087,
+      "sha256": "4a4af9a628dda8310a32a63e94f7f52fa3295d1a05a5df2ba7eebcc776bfdec9"
+    },
+    "plan.json": {
+      "source": "Summary_Plan/Next/plan.json",
+      "size_bytes": 790,
+      "sha256": "af5823345d5260b91c48ba877ce0e6d218ed806611a2b55ef0a5673ece05546f"
+    },
+    "conclusions.md": {
+      "source": "Summary_Plan/PROJECT_CONCLUSIONS.md",
+      "size_bytes": 913,
+      "sha256": "ad94ce29174dd7f29481be31763f223b217b7364bc596c05b719590129b9f24f"
+    },
+    "continuation.md": {
+      "source": "Summary_Plan/CURRENT.md",
+      "size_bytes": 239,
+      "sha256": "9b03e74e73b31b8a32312bc12de351a7f596a5a0b1a51f35055bc9c631657923"
+    },
+    "decisions.md": {
+      "source": "Summary_Plan/DECISIONS.md",
+      "size_bytes": 134,
+      "sha256": "c2ae4b5d1b66f60b44452ed603d743dcb59ff07bcd482a27f674b46d1b245668"
+    }
+  },
+  "total_bytes": 9300
+}

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Auto XResearch Loop · Interpretability</title>
+<style>
+*{box-sizing:border-box}body{background:#f0f4f5;margin:0;color:#183447;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1110px;margin:auto;padding:24px 30px}header,nav,.tag,.brand{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-size:17px;font-weight:700}.brand small,.label{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.09em;color:#256960}
+button,select{font:inherit;color:inherit;border-radius:7px;border:1px solid #c6d4d8;padding:6px 12px;background:white;cursor:pointer;font-size:14px}
+h1{font-size:clamp(26px,3.8vw,39px);letter-spacing:-.038em;line-height:1.16;margin:11px 0 8px}
+p{margin:0;color:#516978}article{padding:24px 30px 20px;border:1px solid #d9e3e6;border-radius:16px;background:white;box-shadow:0 4px 17px #1d394208;margin-top:22px}
+.label{font-size:12px}nav{margin-top:27px}.tag{color:#724412;font-size:13px;font-weight:600;border-radius:6px;padding:4px 10px;background:#faeace}
+footer{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;padding:13px 1px;color:#516978}
+@media(max-width:660px){main{padding:17px 12px}article{padding:14px}nav{margin-top:18px}h1{margin-top:13px}.brand{font-size:15px}.label{display:none}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="33" height="33" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#133f45"/><path d="M7 12h4c6 0 7 12 14 12h4M7 24h4c6 0 7-12 14-12h4" stroke="#87e4c5" stroke-width="2.4"/><circle cx="10" cy="12" r="3.1" fill="white"/><circle cx="26" cy="12" r="3.1" fill="#ffbc89"/></svg> Auto XResearch Loop <small>v5.5</small></div>
+<button id="language" type="button">中文</button></header>
+<nav><span class="label" id="label"></span><span class="tag" id="sample"></span></nav>
+<h1 id="title"></h1><p id="subtitle"></p>
+<article>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px"><label for="exercise" id="choose"></label><select id="exercise"></select></div>
+<div id="plot"></div></article><footer id="source"></footer></main>
+<script type="application/json" id="data">[{"analysis": {"project_id": "demo_research", "is_example": true, "id": "dia002", "run_id": "r002", "baseline_run_id": "r001", "level": "image", "status": "partial", "issue_ids": [], "threshold": {"value": 0.5, "selected_on": "demo_protocol", "rule": "两版均用固定阈值，score >= threshold 为正类"}, "positive_label": 1, "population": "全部样本", "split_role": "development", "counts": {"tp": 5, "fp": 1, "fn": 1, "tn": 5}, "selection_rule": "仅统计双侧均有预测的样本", "evidence_refs": ["results/summaries/pairs.csv"], "input_sha256": "5d18a697570b435d1cae81968ec656f3863b3450df70a7e72c4704221eb5fdf8", "paired_evidence": [{"id": "pair001", "scope_kind": "overall", "population": "全部样本", "metric": "accuracy", "outcome": "performance", "direction": "higher", "baseline_run_id": "r001", "split_role": "development", "sampling": "输入表中该范围的所有样本", "unit": "image", "independent_unit": "subject", "pairing_rule": "同一 sample_id 两侧均有观测，比较分类正误", "source_refs": ["results/summaries/pairs.csv"], "eligible": 12, "n_independent": 6, "improved": 4, "tied": 6, "worsened": 2, "effect": {"estimate": 0.16666666666666666, "estimand": "已配对样本的 accuracy 均值差（候选减基线）", "unit": "fraction"}, "interval": {"target": "effect", "level": 0.95, "lower": -0.3333333333333333, "upper": 0.6666666666666666, "method": "独立单位配对 bootstrap 百分位法，1000 次，种子 42"}, "limitations": ["独立单位较少，区间可能不稳定，仅作描述。"], "paired_counts": {"baseline": {"tp": 4, "fp": 2, "fn": 2, "tn": 4}, "candidate": {"tp": 5, "fp": 1, "fn": 1, "tn": 5}}, "correctness_transition": {"baseline_wrong": 4}}, {"id": "pair002", "scope_kind": "overall", "population": "全部样本", "metric": "fidelity", "outcome": "interpretability", "direction": "higher", "baseline_run_id": "r001", "split_role": "development", "sampling": "输入表中该范围的所有样本", "unit": "image", "independent_unit": "subject", "pairing_rule": "同一 sample_id 两侧均有观测，分数相等为持平", "source_refs": ["results/summaries/pairs.csv"], "eligible": 12, "n_independent": 6, "improved": 8, "tied": 2, "worsened": 1, "effect": {"estimate": 0.07272727272727274, "estimand": "已配对样本的 fidelity 均值差（候选减基线）", "unit": "score"}, "interval": {"target": "effect", "level": 0.95, "lower": -0.01111111111111112, "upper": 0.13333333333333333, "method": "独立单位配对 bootstrap 百分位法，1000 次，种子 42"}, "limitations": ["缺少一侧或两侧观测，效应仅覆盖该指标已配对样本，缺失原因需核对。", "独立单位较少，区间可能不稳定，仅作描述。"]}, {"id": "pair003", "scope_kind": "group", "population": "组别 critical", "metric": "accuracy", "outcome": "performance", "direction": "higher", "baseline_run_id": "r001", "split_role": "development", "sampling": "输入表中该范围的所有样本", "unit": "image", "independent_unit": "subject", "pairing_rule": "同一 sample_id 两侧均有观测，比较分类正误", "source_refs": ["results/summaries/pairs.csv"], "eligible": 4, "n_independent": 2, "improved": 0, "tied": 2, "worsened": 2, "effect": {"estimate": -0.5, "estimand": "已配对样本的 accuracy 均值差（候选减基线）", "unit": "fraction"}, "interval": {"target": "effect", "level": 0.95, "lower": -1.0, "upper": 0.0, "method": "独立单位配对 bootstrap 百分位法，1000 次，种子 42"}, "limitations": ["独立单位较少，区间可能不稳定，仅作描述。"], "paired_counts": {"baseline": {"tp": 2, "fp": 0, "fn": 0, "tn": 2}, "candidate": {"tp": 1, "fp": 1, "fn": 1, "tn": 1}}, "correctness_transition": {"baseline_wrong": 0}}, {"id": "pair004", "scope_kind": "group", "population": "组别 critical", "metric": "fidelity", "outcome": "interpretability", "direction": "higher", "baseline_run_id": "r001", "split_role": "development", "sampling": "输入表中该范围的所有样本", "unit": "image", "independent_unit": "subject", "pairing_rule": "同一 sample_id 两侧均有观测，分数相等为持平", "source_refs": ["results/summaries/pairs.csv"], "eligible": 4, "n_independent": 2, "improved": 4, "tied": 0, "worsened": 0, "effect": {"estimate": 0.15000000000000002, "estimand": "已配对样本的 fidelity 均值差（候选减基线）", "unit": "score"}, "interval": {"target": "effect", "level": 0.95, "lower": 0.15000000000000002, "upper": 0.15000000000000002, "method": "独立单位配对 bootstrap 百分位法，1000 次，种子 42"}, "limitations": ["独立单位较少，区间可能不稳定，仅作描述。", "区间端点重合，仍可能存在未观测的变异。"]}, {"id": "pair005", "scope_kind": "group", "population": "组别 standard", "metric": "accuracy", "outcome": "performance", "direction": "higher", "baseline_run_id": "r001", "split_role": "development", "sampling": "输入表中该范围的所有样本", "unit": "image", "independent_unit": "subject", "pairing_rule": "同一 sample_id 两侧均有观测，比较分类正误", "source_refs": ["results/summaries/pairs.csv"], "eligible": 8, "n_independent": 4, "improved": 4, "tied": 4, "worsened": 0, "effect": {"estimate": 0.5, "estimand": "已配对样本的 accuracy 均值差（候选减基线）", "unit": "fraction"}, "interval": {"target": "effect", "level": 0.95, "lower": 0.0, "upper": 1.0, "method": "独立单位配对 bootstrap 百分位法，1000 次，种子 42"}, "limitations": ["独立单位较少，区间可能不稳定，仅作描述。"], "paired_counts": {"baseline": {"tp": 2, "fp": 2, "fn": 2, "tn": 2}, "candidate": {"tp": 4, "fp": 0, "fn": 0, "tn": 4}}, "correctness_transition": {"baseline_wrong": 4}}, {"id": "pair006", "scope_kind": "group", "population": "组别 standard", "metric": "fidelity", "outcome": "interpretability", "direction": "higher", "baseline_run_id": "r001", "split_role": "development", "sampling": "输入表中该范围的所有样本", "unit": "image", "independent_unit": "subject", "pairing_rule": "同一 sample_id 两侧均有观测，分数相等为持平", "source_refs": ["results/summaries/pairs.csv"], "eligible": 8, "n_independent": 4, "improved": 4, "tied": 2, "worsened": 1, "effect": {"estimate": 0.028571428571428564, "estimand": "已配对样本的 fidelity 均值差（候选减基线）", "unit": "score"}, "interval": {"target": "effect", "level": 0.95, "lower": -0.0666666666666667, "upper": 0.1, "method": "独立单位配对 bootstrap 百分位法，1000 次，种子 42"}, "limitations": ["缺少一侧或两侧观测，效应仅覆盖该指标已配对样本，缺失原因需核对。", "独立单位较少，区间可能不稳定，仅作描述。"]}], "bootstrap": {"seed": 42, "resamples": 1000, "level": 0.95}}, "triage": {"analysis_id": "dia002", "run_id": "r002", "signals": ["accuracy_regression", "effect_crosses_zero", "reported_limits", "incomplete_pairs"], "review_pair_ids": ["pair003"], "next_check": "matched_intervention", "execution_requested": false}}, {"analysis": {"project_id": "demo_research", "is_example": true, "id": "dia003", "run_id": "r002", "level": "instance", "issue_ids": [], "status": "partial", "split_role": "development", "independent_unit": "independent_id", "population": "输入表中出现 FP 或 TN 的独立单位", "selection_rule": "同一单位内分别取错误、正确样本均值，再对配对差值等权平均。", "evidence_refs": ["results/summaries/activations.csv"], "input_sha256": "b2edac8ca70a2d4b1cb64b6a2920c792333a57d312c87120bafa55f072163efb", "probes": [{"id": "probe001", "kind": "feature_activation", "target": "feature_background", "status": "completed", "method": "单位内均值配对，穷举符号翻转", "source_refs": ["results/summaries/activations.csv"], "summary": "FP − TN，匹配 8/9 个独立单位，等权均差 +0.5。Holm 校正 p = 0.023438。只描述所选样本中的关联，不能据此推断因果。"}, {"id": "probe002", "kind": "neuron_activation", "target": "neuron_07", "status": "completed", "method": "单位内均值配对，穷举符号翻转", "source_refs": ["results/summaries/activations.csv"], "summary": "FP − TN，匹配 8/9 个独立单位，等权均差 -0.25。Holm 校正 p = 0.023438。只描述所选样本中的关联，不能据此推断因果。"}, {"id": "probe003", "kind": "concept_activation", "target": "concept_control", "status": "completed", "method": "单位内均值配对，穷举符号翻转", "source_refs": ["results/summaries/activations.csv"], "summary": "FP − TN，匹配 8/9 个独立单位，等权均差 +0。Holm 校正 p = 1。只描述所选样本中的关联，不能据此推断因果。"}], "activation_contrasts": [{"column": "feature_background", "kind": "feature_activation", "contrast": "FP − TN", "eligible": 9, "matched": 8, "coverage": 0.8888888888888888, "mean_difference": 0.5, "direction": "higher", "positive": 8, "negative": 0, "tied": 0, "p_value": 0.0078125, "p_adjusted": 0.0234375, "test": "exact", "draws": 256}, {"column": "neuron_07", "kind": "neuron_activation", "contrast": "FP − TN", "eligible": 9, "matched": 8, "coverage": 0.8888888888888888, "mean_difference": -0.25, "direction": "lower", "positive": 0, "negative": 8, "tied": 0, "p_value": 0.0078125, "p_adjusted": 0.0234375, "test": "exact", "draws": 256}, {"column": "concept_control", "kind": "concept_activation", "contrast": "FP − TN", "eligible": 9, "matched": 8, "coverage": 0.8888888888888888, "mean_difference": 0.0, "direction": "equal", "positive": 4, "negative": 4, "tied": 0, "p_value": 1.0, "p_adjusted": 1.0, "test": "exact", "draws": 256}], "limitations": ["仅比较同一真实类别内的错误与正确样本。单位间独立和零假设下差值符号可交换需另行核实。", "Holm 校正仅覆盖本次对比的全部输入列。探索性关联无法证明模型依赖该激活。", "仅纳入同时观测到两类结果的单位。未匹配的单位可能存在系统差异。", "已匹配的独立单位少于 10 个，估计可能不稳定。"], "permutation": {"alternative": "two-sided", "correction": "Holm", "seed": 42, "exact_max_nonzero": 12, "resamples": 1999}}, "triage": {"analysis_id": "dia003", "run_id": "r002", "signals": ["association_only", "no_paired_explanation_metric", "no_paired_task_metric"], "review_pair_ids": [], "next_check": "activation_control", "execution_requested": false}}]</script>
+<script>
+/* Shared offline view. Data comes from the validated diagnostic manifest. */
+(function(){
+'use strict';
+const html=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=(v,k=2)=>Number.isFinite(v)?Number(v.toFixed(k)).toString():'—';
+const signed=(v,k)=>Number.isFinite(v)?(v>0?'+':'')+n(v,k):'—';
+const rate=(v,total)=>total?n(100*v/total,1)+'%':'—';
+const paired=r=>r.improved+r.tied+r.worsened;
+const delta=r=>r.correctness_transition&&paired(r)?(r.improved-r.worsened)/paired(r):null;
+const css=`
+.xr{--slate:#163445;--teal:#07745e;--rust:#af4026;--rule:#d9e3e6;color:var(--slate);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:left}
+.xr *{box-sizing:border-box}.xr button{font:inherit;cursor:pointer;border:0;margin:0;background:transparent;color:inherit;text-align:left;padding:0;white-space:normal}
+.xr .xr-line,.xr .xr-tabs,.xr .xr-legend,.xr .xr-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.xr .xr-line{justify-content:space-between;margin:0 0 18px}.xr .xr-meta{font-size:13px;color:#506575}
+.xr .xr-tabs{padding:4px;gap:2px;background:#edf2f4;border-radius:10px}
+.xr .xr-tabs button{padding:7px 14px;font-weight:650;font-size:14px;border-radius:7px}
+.xr .xr-tabs button[aria-pressed=true]{background:white;color:#144c50;box-shadow:0 1px 4px #203a4a22}
+.xr button:focus-visible{outline:3px solid #4174d1;outline-offset:2px}
+.xr .xr-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);border-radius:12px;padding:16px 0;margin:0 0 19px}
+.xr .xr-cards>div{padding:0 19px;border-left:1px solid var(--rule)}.xr .xr-cards>div:first-child{border:0}
+.xr strong{display:block;font-size:29px;font-weight:660;letter-spacing:-.025em;line-height:1.25;margin:4px 0}
+.xr small,.xr .xr-legend{font-size:13px;color:#516778}.xr small{display:block}
+.xr .xr-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.xr .xr-bar{display:flex;height:14px;border-radius:4px;overflow:hidden;background:#edf2f4}
+.xr .xr-bar i{height:100%}.xr .xr-row{display:grid;grid-template-columns:1.3fr .58fr 2.05fr .85fr 1.1fr;align-items:center;gap:16px;border-bottom:1px solid var(--rule);width:100%;padding:15px 12px;font-weight:500;border-radius:0}
+.xr .xr-row[aria-pressed=true]{background:#eff8f5;box-shadow:inset 3px 0 var(--teal)}
+.xr .xr-row:hover{background:#f3f6fa}.xr .xr-head,.xr .xr-head:hover{font-size:12px;font-weight:600;background:#f5f7f8;color:#526673;padding-block:9px;margin-top:10px}
+.xr .xr-neg{color:var(--rust)}.xr .xr-pos{color:var(--teal)}
+.xr .xr-detail{margin-top:14px;border-left:3px solid #90a8ae;padding:4px 14px;line-height:1.6}
+.xr .xr-detail p{margin:3px 0}.xr .xr-next{background:#163b43;color:white;padding:17px 21px;display:flex;gap:12px;align-items:center;justify-content:space-between;border-radius:11px;margin:19px 0 6px}
+.xr .xr-next b{display:block;color:#9debd1;margin-bottom:3px;font-size:13px}
+.xr .xr-next button{background:#e7fbf2;color:#124d44;padding:9px 14px;border-radius:8px;flex:none;font-weight:650}
+.xr .xr-foot{margin-top:9px}.xr .xr-mini{display:none}
+@media(max-width:780px){
+.xr .xr-cards{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+.xr .xr-cards>div{padding:0 11px}.xr .xr-cards>div:nth-child(3){border:0}
+.xr strong{font-size:22px}.xr .xr-head{display:none}.xr .xr-row{grid-template-columns:1fr 1fr;gap:6px 12px;padding:13px 9px;font-size:14px}
+.xr .xr-bar{grid-column:1/-1}.xr .xr-mini{display:block}.xr .xr-next{display:block}.xr .xr-next button{margin-top:12px}
+.xr .xr-tabs button{padding:6px 9px}.xr .xr-detail{font-size:14px}.xr .xr-meta{font-size:12px}
+}`;
+
+function render(el,a,plan,lang='zh',draft=null){
+  el.replaceChildren();
+  if(!a)return;
+  const pairs=a.paired_evidence||[], probes=a.activation_contrasts||[];
+  if(!pairs.length&&!probes.length)return;
+  const zh=lang==='zh', t=(en,cn)=>zh?cn:en;
+  const titles={performance:t('Task accuracy','任务表现'),interpretability:t('Explanation quality','解释质量'),activation:t('Activations','激活差异')};
+  const axes=Object.keys(titles).filter(k=>k==='activation'?probes.length:pairs.some(r=>r.outcome===k));
+  if(pairs.some(r=>r.outcome==='performance'&&!r.correctness_transition))titles.performance=t('Task performance','任务表现');
+  let axis=axes[0],selected=0;
+  const paints=['#0d896e','#c4d0d6','#dc704c'];
+  function draw(){
+    const act=axis==='activation', rows=act?probes:pairs.filter(r=>r.outcome===axis);
+    const r=rows[selected], counts=r?.paired_counts?.candidate, base=r?.paired_counts?.baseline;
+    const number=(v,k=3)=>signed(v,k);
+    const pop=x=>act?x.column:x.scope_kind==='overall'?t('All observations','全部样本'):
+      (zh?x.population:x.population.replace(/^组别 /,''));
+    const diff=x=>act?x.mean_difference:x.correctness_transition?delta(x):x.effect?.estimate;
+    const display=x=>x.correctness_transition&&delta(x)!=null?number(100*delta(x),2)+t(' pp',' 个百分点'):
+      (diff(x)==null?'—':number(diff(x),4)+(act||!x.effect?.unit?'':' '+html(x.effect.unit)));
+    const bounds=x=>{
+      if(act)return x.p_adjusted==null?'—':Number(x.p_adjusted.toPrecision(4)).toString();
+      const v=x.interval;
+      if(!v||v.target!=='effect')return '—';
+      const multiplier=x.correctness_transition&&x.effect?.unit==='fraction'?100:1;
+      return `${n(v.level*100,1)}% [${n(v.lower*multiplier,3)}, ${n(v.upper*multiplier,3)}]`;
+    };
+    const card=(label,value,detail)=>`<div><small>${label}</small><strong>${value}</strong><small>${detail}</small></div>`;
+    const denom=(p,q)=>p+'/'+q;
+    let cards='';
+    if(counts&&base){
+      const {tp,fp,fn,tn}=counts, total=tp+fp+fn+tn;
+      cards=card(t('Accuracy','准确率'),rate(tp+tn,total),t('Baseline ','基线 ')+rate(base.tp+base.tn,total))+
+        card(t('Precision','精确率'),rate(tp,tp+fp),denom(tp,tp+fp)+' · TP / (TP + FP)')+
+        card(t('Recall','召回率'),rate(tp,tp+fn),denom(tp,tp+fn)+' · TP / (TP + FN)')+
+        card(t('Errors','错误数'),(fp+fn)+' / '+total,'FP '+fp+' · FN '+fn);
+    }else if(act){
+      cards=card(t('Matched units','匹配单位'),denom(r.matched,r.eligible),html(r.contrast))+
+        card(t('Mean difference','激活均差'),number(diff(r)),t('Equal unit weights','独立单位等权'))+
+        card(t('Positive / negative','正差 / 负差'),r.positive+' / '+r.negative,t('Ties ','零差 ')+r.tied)+
+        card('Holm p',bounds(r),t('Two-sided','双侧检验'));
+    }else{
+      cards=card(t('Matched','已配对'),denom(paired(r),r.eligible),t('Coverage ','覆盖率 ')+rate(paired(r),r.eligible))+
+        ['improved','tied','worsened'].map((k,i)=>card([t('Improved','改善'),t('Tied','持平'),t('Worsened','退化')][i],rate(r[k],paired(r)),denom(r[k],paired(r)))).join('');
+    }
+    const labels=act?[t('Positive','正差'),t('Zero','零差'),t('Negative','负差')]:[t('Improved','改善'),t('Tied','持平'),t('Worsened','退化')];
+    const headers=[act?t('Signal','激活列'):t('Population','范围'),t('Matched','配对数'),t('Distribution','分布'),act?t('Mean Δ','均差'):t('Effect','效应'),act?'Holm p':t('Effect interval','效应区间')];
+    const regression=!act&&delta(r)!=null&&delta(r)<0;
+    const warning=plan?.signals?.includes('accuracy_regression');
+    const next=act?t('Repeat with a matched control and a fixed intervention. A difference in activation does not establish causality.','与匹配对照重复比较，再做固定干预。单凭激活差异不能证明因果。'):
+      warning?t('Audit the declining slice on fresh units. Freeze the threshold and compare a targeted intervention with a matched sham.','用新独立单位复核下降的组别。冻结阈值，比较定向干预与匹配的假干预。'):
+      t('Check missing pairs and repeat the comparison on independent held-out units before adopting a change.','先核对缺失配对，再在独立留出单位上复验，最后决定是否采纳。');
+    const more=act?t('Matched errors minus correct controls. Compare magnitudes only on a common scale.','同单位错误减正确对照。仅在同尺度下比较量级。'):
+      (r.correctness_transition? t('Accuracy change equals repairs minus new errors divided by all matched pairs.','准确率变化等于修复数减新增错误数，再除以配对总数。'):t('Win rate and mean effect answer different questions.','改善比例与平均效应分别解读。'));
+    const extra=act?html(r.contrast)+' · '+html(r.test)+' · '+html(r.draws)+t(' draws',' 次'):
+      [html(r.metric),t('Baseline ','基线 ')+html(r.baseline_run_id),t('Unmatched ','未配对 ')+(r.eligible-paired(r)),
+       r.n_independent!=null?html(r.n_independent)+' '+html(r.independent_unit)+(r.independent_unit==='subject'&&r.n_independent!==1?'s':''):html(r.independent_unit),
+       r.interval?.target==='effect'?(a.bootstrap?t('Cluster bootstrap','独立单位重采样')+' × '+html(a.bootstrap.resamples):html(r.interval.method)):t('No effect interval','效应区间缺失')].join(' · ');
+    const caution=act||r.n_independent!=null&&r.n_independent<10 ?
+      t('Exploratory comparison. Check independent-unit coverage before drawing conclusions.','探索性比较。解读前先检查独立单位覆盖情况。'):'';
+    el.innerHTML=`<style>${css}</style><div class="xr"><div class="xr-line">
+      <div class="xr-tabs">${axes.map(k=>`<button type="button" data-axis="${k}" aria-pressed="${k===axis}">${titles[k]}</button>`).join('')}</div>
+      <div class="xr-meta">${html(a.id)} · ${html(a.split_role)} ${a.threshold&&!act?' · '+t('Threshold','阈值')+' '+html(a.threshold.value):''}</div></div>
+      <div class="xr-cards">${cards}</div>
+      <div class="xr-line"><b>${t('Select a row to inspect its evidence','点击一行查看证据')}</b>
+      <div class="xr-legend">${labels.map((label,i)=>`<span><i style="background:${paints[i]}"></i>${label}</span>`).join('')}</div></div>
+      <div class="xr-row xr-head">${headers.map(x=>`<span>${x}</span>`).join('')}</div>
+      ${rows.map((x,i)=>{
+        const ns=act?[x.positive,x.tied,x.negative]:[x.improved,x.tied,x.worsened], total=ns.reduce((s,k)=>s+k,0);
+        const desc=ns.map((v,j)=>labels[j]+' '+v).join(' · ');
+        const sign=act||!x.correctness_transition||!delta(x)?'':delta(x)<0?'xr-neg':'xr-pos';
+        return `<button type="button" class="xr-row" data-row="${i}" aria-pressed="${selected===i}">
+          <b>${html(pop(x))}</b><span>${denom(total,x.eligible)}</span>
+          <span class="xr-bar" role="img" title="${desc}" aria-label="${desc}">${ns.map((v,j)=>`<i style="width:${total?100*v/total:0}%;background:${paints[j]}"></i>`).join('')}</span>
+          <b class="${sign}"><small class="xr-mini">${headers[3]}</small>${display(x)}</b><span><small class="xr-mini">${headers[4]}</small>${bounds(x)}</span></button>`;
+      }).join('')}
+      <div class="xr-detail" aria-live="polite"><b>${html(pop(r))}</b> · ${extra}<p>${more}</p>
+      <small>${caution} ${act?'':t('Overlapping rows must not be added together.','重叠范围不可相加。')}</small></div>
+      <div class="xr-next"><div><b>${regression?t('Regression to verify','待复核的退化'):t('Next controlled test','下一项对照实验')}</b>${next}</div>
+      ${draft?`<button type="button" data-next>${t('Draft a test','带入诊断草稿')} →</button>`:''}</div></div>`;
+    el.querySelectorAll('[data-axis]').forEach(btn=>btn.onclick=()=>{axis=btn.dataset.axis;selected=0;draw();el.querySelector('[data-axis][aria-pressed=true]').focus({preventScroll:true})});
+    el.querySelectorAll('[data-row]').forEach(btn=>btn.onclick=()=>{selected=Number(btn.dataset.row);draw();el.querySelector('[data-row][aria-pressed=true]').focus({preventScroll:true})});
+    const btn=el.querySelector('[data-next]');
+    if(btn)btn.onclick=()=>draft({axis,row:r,question:next,observation:pop(r)+' · '+display(r)+' · '+extra});
+  }
+  draw();
+}
+globalThis.renderXaiPanel=render;
+})();
+
+const byId=k=>document.getElementById(k);
+const records=JSON.parse(byId('data').textContent);
+let language=location.hash==='#zh'?'zh':'en', which=0;
+function show(){
+ const zh=language==='zh', t=(en,cn)=>zh?cn:en;
+ document.documentElement.lang=zh?'zh-CN':'en';
+ byId('language').textContent=t('中文','English');
+ byId('label').textContent=t('INTERPRETABILITY   /   EVIDENCE REVIEW','可解释性分析   /   证据复核');
+ byId('sample').textContent=t('Synthetic data · Offline','合成数据 · 离线演示');
+ byId('choose').textContent=t('Exercise','选择示例');
+ byId('exercise').replaceChildren(new Option(t('01   Paired predictions','01   配对预测'),'0'),new Option(t('02   Activation probes','02   激活探针'),'1'));
+ byId('exercise').value=String(which);
+ byId('title').textContent=which?t('Which signals change in false positives?','哪些激活信号随误报发生变化？'):t('Accuracy rose. Which group lost ground?','总体准确率上升，哪个组反而退步了？');
+ byId('subtitle').textContent=which?t('Compare false positives with true negatives within each unit. Eight of nine units have both outcomes.','在独立单位内比较误报与真阴性。9 个单位中有 8 个同时观测到两类结果。'):t('Four errors fixed, two new. Select critical in both tabs to see accuracy fall as mean explanation fidelity rises by 0.15.','修复 4 个错误，新增 2 个。分别在两个标签页点击 critical 组。该组准确率下降，平均解释忠实度却提高了 0.15。');
+ const record=records[which];
+ renderXaiPanel(byId('plot'),record.analysis,record.triage,language);
+ byId('source').textContent=which?t('activations.csv  ·  Independent exercise  ·  Two-sided sign flips, Holm correction across three columns.','activations.csv  ·  独立示例  ·  双侧符号翻转，三列采用 Holm 校正。'):t('pairs.csv  ·  12 images, 6 subjects  ·  1,000 paired bootstrap draws  ·  1 missing fidelity pair  ·  pp = percentage points','pairs.csv  ·  12 张图像，6 名受试者  ·  配对重采样 1,000 次  ·  忠实度缺 1 对');
+}
+byId('language').onclick=()=>{language=language==='en'?'zh':'en';show()};
+byId('exercise').onchange=e=>{which=Number(e.target.value);show()};
+show();
+</script></body></html>

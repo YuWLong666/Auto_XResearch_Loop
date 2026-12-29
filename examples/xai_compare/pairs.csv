@@ -1,0 +1,13 @@
+sample_id,independent_id,label,baseline_score,score,group,baseline_fidelity,fidelity,is_example
+img01,sub01,1,0.34,0.50,standard,0.60,0.70,true
+img02,sub01,0,0.72,0.14,standard,0.70,0.80,true
+img03,sub02,1,0.26,0.83,standard,0.50,0.60,true
+img04,sub02,0,0.50,0.49,standard,0.60,0.70,true
+img05,sub03,1,0.78,0.82,standard,0.70,0.70,true
+img06,sub03,0,0.26,0.24,standard,0.80,0.60,true
+img07,sub04,1,0.82,0.80,standard,0.65,0.65,true
+img08,sub04,0,0.20,0.11,standard,0.75,,true
+img09,sub05,1,0.65,0.32,critical,0.60,0.70,true
+img10,sub05,0,0.47,0.63,critical,0.60,0.80,true
+img11,sub06,1,0.70,0.81,critical,0.50,0.60,true
+img12,sub06,0,0.25,0.11,critical,0.70,0.90,true

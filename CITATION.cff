@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying technical report by WenlongYu when using Auto XResearch Loop."
+title: "Auto XResearch Loop"
+type: software
+authors:
+  - family-names: "WenlongYu"
+    affiliation: "Singapore Management University"
+date-released: "2026-12-26"
+repository-code: "https://github.com/YuWLong666/Auto_XResearch_Loop"
+license: MIT
+preferred-citation:
+  type: report
+  title: "Using Explainability to Design Controlled Experiments in Auto XResearch Loop"
+  authors:
+    - family-names: "WenlongYu"
+      affiliation: "Singapore Management University"
+  institution:
+    name: "Singapore Management University"
+  year: 2026
+  month: 12
+  date-released: "2026-12-14"
+  url: "https://github.com/YuWLong666/Auto_XResearch_Loop/blob/main/REPORT.md"

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "snapshot_max_age_seconds": 300,
+  "retry": {
+    "max_attempts": 3,
+    "base_delay_seconds": 30,
+    "max_delay_seconds": 300
+  },
+  "fallbacks": []
+}

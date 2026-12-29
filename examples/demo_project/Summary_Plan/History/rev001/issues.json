@@ -1,0 +1,44 @@
+[
+  {
+    "id": "iss001",
+    "title": "方法为何不如匹配随机对照？",
+    "status": "investigating",
+    "priority": "high",
+    "observation": "模拟 r002=81%，r003=82%。",
+    "evidence_refs": [
+      "results/summaries/demo_source.json"
+    ],
+    "alternative_causes": [
+      "概念质量不足",
+      "响应尺度不匹配",
+      "容量收益主导"
+    ],
+    "focus_next": [
+      "响应分布与尺度",
+      "相同预算的概念干预"
+    ],
+    "resolution_criterion": "至少区分一项竞争解释，并决定保留、修改或停止。",
+    "run_ids": [
+      "r002",
+      "r003"
+    ],
+    "owner": "analyst"
+  },
+  {
+    "id": "iss002",
+    "title": "提升能否迁移到独立协议？",
+    "status": "open",
+    "priority": "medium",
+    "observation": "当前仅示例开发协议。",
+    "evidence_refs": [],
+    "alternative_causes": [],
+    "focus_next": [
+      "先冻结候选再做确认"
+    ],
+    "resolution_criterion": "获得预登记独立确认回执。",
+    "run_ids": [
+      "r004"
+    ],
+    "owner": "planner"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "created_before_round_2": true,
+  "r1_sha256": "572694fea18da0e2c95b09a6f429a0405fec67258fd4f1f0007386ed74795a80",
+  "observations": {
+    "oracle_error_reduction": {
+      "estimate": 0.1838051,
+      "lower": 0.1789168,
+      "upper": 0.1886935
+    },
+    "proxy_neutralized_accuracy_delta": {
+      "estimate": -0.0855713,
+      "lower": -0.096726,
+      "upper": -0.0744166
+    }
+  },
+  "rationale": "Disagreement of global vs conditional attribution and loss from neutralization in the source motivates held-out shift. Frozen hypothesis: task effect changes sign with proxy-environment dependence; conditional fidelity alone does not warrant intervention.",
+  "environments": {
+    "source_replication": {
+      "agreement": 0.94,
+      "seed": 719000
+    },
+    "independent_proxy": {
+      "agreement": 0.5,
+      "seed": 872000
+    },
+    "reversed_proxy": {
+      "agreement": 0.06,
+      "seed": 119000
+    }
+  },
+  "policy": "For proxy conditional-loss estimand only, if abs(unlabelled_calibration_agreement-.5)>.25, use conditional donor frequencies per signal. Otherwise use marginal empirical frequencies. Compare to unconditional donor reference for the same estimand. Benchmark uses known simulated donor law.",
+  "accept": "Held-out lower 95% bound for per-replicate absolute oracle error reduction above zero in correlated environments, mean absolute error increase at most .01 in independent environment. Project-specific; preserve marginal explanatory question separately.",
+  "task_policy": "Reject global score neutralization if any required environment loses >2 percentage points accuracy. Report paired mean Brier/accuracy and subgroup counts.",
+  "known_limits": "Independent simulated draws for environments; findings apply to a single fixed model and generator family, no real-world causal inference."
+}

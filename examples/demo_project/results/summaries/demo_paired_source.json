@@ -1,0 +1,41 @@
+{
+  "is_example": true,
+  "scope": "人工构造的分类诊断任务，只演示合计数。此处评价指标为阈值0.5下的逐图分类正确率，与主报告的 score 定义分开。",
+  "candidate_run_id": "r002",
+  "baseline_run_id": "r001",
+  "split_role": "demo_development",
+  "classification_strata": [
+    {
+      "stratum": "模拟背景阴性",
+      "both_correct": 14,
+      "repaired": 0,
+      "harmed": 3,
+      "both_wrong": 3
+    },
+    {
+      "stratum": "其余模拟阴性",
+      "both_correct": 14,
+      "repaired": 2,
+      "harmed": 0,
+      "both_wrong": 4
+    },
+    {
+      "stratum": "模拟阳性",
+      "both_correct": 34,
+      "repaired": 6,
+      "harmed": 0,
+      "both_wrong": 20
+    }
+  ],
+  "explanation_panel": {
+    "metric": "前二个概念中命中预设属性（0或1）",
+    "selection": "按属性分层指定的20张虚构图像",
+    "both_match": 6,
+    "candidate_only": 8,
+    "baseline_only": 2,
+    "neither": 2,
+    "unpaired": 2,
+    "missing_reason": "缺少配对属性标记",
+    "interpretation": "匹配预设属性衡量本切片的语义一致性，模型决策对这些属性的依赖需另做干预验证。"
+  }
+}

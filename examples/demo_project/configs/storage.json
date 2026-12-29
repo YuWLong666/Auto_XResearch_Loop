@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "project_id": "demo_research",
+  "roots": {
+    "local_project": {
+      "kind": "local",
+      "location": "."
+    },
+    "execution": {
+      "kind": "remote",
+      "location": "demo://execution"
+    }
+  },
+  "transfer": {
+    "allowed_kinds": [
+      "metrics",
+      "config",
+      "manifest",
+      "report",
+      "preview"
+    ],
+    "max_file_bytes": null,
+    "max_total_bytes": null,
+    "max_files": null,
+    "max_local_bytes": null,
+    "min_free_bytes": 0,
+    "destination": "results/downloads"
+  },
+  "is_example": true
+}

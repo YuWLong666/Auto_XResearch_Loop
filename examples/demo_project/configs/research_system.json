@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "project_id": "demo_research",
+  "adopted_skill_version": "4.0",
+  "local_root": ".",
+  "remote_root": null,
+  "runtime": null,
+  "controller_state": null,
+  "data_root": null,
+  "weights_root": null,
+  "runs_root": null,
+  "primary_seed": null,
+  "fixed_endpoint": null,
+  "metric_definition": null,
+  "authorization_refs": [],
+  "resources": {
+    "gpus": [],
+    "gpu_hours": null,
+    "deadline": null,
+    "model_calls": null
+  },
+  "agents": {
+    "top": 3,
+    "middle": 5,
+    "bottom": 6,
+    "auditor": 1,
+    "models": {},
+    "max_parallel": null,
+    "router": 1,
+    "literature_config": "configs/literature.json"
+  },
+  "report_interval_minutes": 120,
+  "naming": {
+    "separator": "_",
+    "timestamp": "yyMMddHHmm",
+    "timezone": "Asia/Shanghai",
+    "versions": "manual"
+  },
+  "mode": "documentation_only",
+  "local_overrides": {},
+  "example_note": "这是可移植示例；实际项目由init写入实际根目录。",
+  "local_code_root": "code",
+  "local_results_root": "results",
+  "local_html_root": "htmls"
+}

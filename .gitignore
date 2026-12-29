@@ -1,0 +1,25 @@
+# Python and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environments and editor files
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+node_modules/
+.DS_Store
+.idea/
+.vscode/
+
+# Locally built distributions
+/build/
+/dist/
+/*.zip
+/*.tar.gz
